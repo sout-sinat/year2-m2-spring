@@ -1,4 +1,7 @@
 package kh.edu.istad.b02m2restapi.repository;
 
-public interface CatagoryRepository {
+import kh.edu.istad.b02m2restapi.model.Category;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface CategoryRepository extends JpaRepository<Category,Integer> {
 }

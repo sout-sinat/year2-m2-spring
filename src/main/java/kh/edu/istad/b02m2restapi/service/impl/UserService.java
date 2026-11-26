@@ -1,14 +1,18 @@
 package kh.edu.istad.b02m2restapi.service.impl;
 
+import kh.edu.istad.b02m2restapi.dio.UserResponse;
 import kh.edu.istad.b02m2restapi.model.User;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 import java.util.UUID;
 
 public interface UserService {
+//    get all user with
+    Page<UserResponse>getAllWithPaging(int pageNumber, int pageSize);
 //    your Logic
-    List<User> getAll();
-    User getById(UUID id);
+    List<UserResponse> getAll();
+    UserResponse getById(UUID id);
     User create(User user);
     void delete(UUID id);
 
