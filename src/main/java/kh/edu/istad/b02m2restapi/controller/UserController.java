@@ -2,6 +2,7 @@ package kh.edu.istad.b02m2restapi.controller;
 
 import kh.edu.istad.b02m2restapi.dio.UserResponse;
 import kh.edu.istad.b02m2restapi.dio.UserCreateRequest;
+import kh.edu.istad.b02m2restapi.dio.UserUpdateRequest;
 import kh.edu.istad.b02m2restapi.service.impl.UserService;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -17,6 +18,14 @@ public class UserController {
     private final UserService userService;
     public UserController(UserService userService) {
         this.userService = userService;
+    }
+
+    @PostMapping("{id}")
+    public UserResponse updateById(
+            @PathVariable UUID id,
+            @RequestBody UserUpdateRequest userUpdateRequest
+            ) {
+        return userService.updateById(id, userUpdateRequest);
     }
 
     @PostMapping
