@@ -1,6 +1,8 @@
 package kh.edu.istad.b02m2restapi.service.impl;
 
 import kh.edu.istad.b02m2restapi.dio.UserResponse;
+import kh.edu.istad.b02m2restapi.dio.UserCreateRequest;
+import kh.edu.istad.b02m2restapi.dio.UserUpdateRequest;
 import kh.edu.istad.b02m2restapi.mapper.UserMapper;
 import kh.edu.istad.b02m2restapi.model.User;
 import kh.edu.istad.b02m2restapi.repository.UserRepository;
@@ -21,6 +23,35 @@ public class UserServiceImpl implements UserService{
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
+
+    @Override
+    public UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest){
+        User updateUser = userRepository.findById(id)
+                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"User not found"));
+        updateUser.setName(userUpdateRequest.name());
+        updateUser.setIsActive(userUpdateRequest.isActive());
+
+        User updatedUser = userRepository.save(updateUser);
+        return userMapper.mapUserToUserResponse(updatedUser);
+    }
+    @Override
+    public void delete(UUID id) {
+        if (!userRepository.existsById(id)) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found");
+        }
+        userRepository.deleteById(id);
+    }
+
+
+
+    @Override
+    public UserResponse create(UserCreateRequest userCreateRequest) {
+        User user = userMapper.mapUserCreateRequestToUser(userCreateRequest);
+        user.setIsActive(true);
+
+        User savedUser = userRepository.save(user);
+        return userMapper.mapUserToUserResponse(savedUser);
+    }
 
     @Override
     public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize) {
@@ -46,13 +77,6 @@ public class UserServiceImpl implements UserService{
                 ));
     }
 
-    @Override
-    public User create(User user) {
-        return null;
-    }
 
-    @Override
-    public void delete(UUID id) {
 
-    }
 }
