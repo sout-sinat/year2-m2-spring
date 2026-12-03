@@ -1,6 +1,7 @@
 package kh.edu.istad.b02m2restapi.service.impl;
 
 import kh.edu.istad.b02m2restapi.dio.UserResponse;
+import kh.edu.istad.b02m2restapi.dio.UserCreateRequest;
 import kh.edu.istad.b02m2restapi.model.User;
 import org.springframework.data.domain.Page;
 
@@ -13,7 +14,7 @@ public interface UserService {
 //    your Logic
     List<UserResponse> getAll();
     UserResponse getById(UUID id);
-    User create(User user);
+    UserResponse create(UserCreateRequest userCreateRequest);
     void delete(UUID id);
 
 }
