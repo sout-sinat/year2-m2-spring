@@ -19,21 +19,22 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class UserServiceImpl implements UserService{
+public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
     @Override
-    public UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest){
+    public UserResponse updateById(UUID id, UserUpdateRequest userUpdateRequest) {
         User updateUser = userRepository.findById(id)
-                .orElseThrow(()-> new ResponseStatusException(HttpStatus.NOT_FOUND,"User not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
         updateUser.setName(userUpdateRequest.name());
         updateUser.setIsActive(userUpdateRequest.isActive());
 
         User updatedUser = userRepository.save(updateUser);
         return userMapper.mapUserToUserResponse(updatedUser);
     }
+
     @Override
     public void delete(UUID id) {
         if (!userRepository.existsById(id)) {
@@ -43,15 +44,34 @@ public class UserServiceImpl implements UserService{
     }
 
 
-
     @Override
     public UserResponse create(UserCreateRequest userCreateRequest) {
+        if (userRepository.existsByUsername(userCreateRequest.username())) {
+            throw new ResponseStatusException(HttpStatus
+                    .CONFLICT, "Username already exits");
+        }
         User user = userMapper.mapUserCreateRequestToUser(userCreateRequest);
         user.setIsActive(true);
 
         User savedUser = userRepository.save(user);
         return userMapper.mapUserToUserResponse(savedUser);
     }
+
+
+    public UserResponse chekUsername(UserCreateRequest userCreateRequest) {
+        if (userRepository.checkUsername(userCreateRequest.username())) {
+            throw new ResponseStatusException(HttpStatus
+                    .CONFLICT, "Username already exits");
+        }
+        User user = userMapper.mapUserCreateRequestToUser(userCreateRequest);
+        user.setIsActive(true);
+
+        User savedUser = userRepository.save(user);
+        return userMapper.mapUserToUserResponse(savedUser);
+    }
+
+
+
 
     @Override
     public Page<UserResponse> getAllWithPaging(int pageNumber, int pageSize) {
